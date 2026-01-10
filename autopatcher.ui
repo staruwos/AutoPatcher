@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AutoPatcher</class>
+ <widget class="QWidget" name="AutoPatcher">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>612</width>
+    <height>483</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <widget class="QFrame" name="mainFrame">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>601</width>
+     <height>471</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame#mainFrame {
+    background-color: #FFFFFF; /* White background */
+    border-radius: 10px;       /* Rounded corners */
+    border: 1px solid #CCCCCC; /* Subtle grey border */
+}
+
+/* --- PROGRESS BAR (The green bar) --- */
+QProgressBar {
+    border: 2px solid #5daec1; /* Blue/Teal border */
+    border-radius: 8px;
+    background-color: #e0f7fa; /* Light teal bg */
+    text-align: center;
+    color: #555;
+    height: 20px;
+}
+
+QProgressBar::chunk {
+    background-color: #4db6ac; /* The Greenish fill color */
+    border-radius: 6px;
+    width: 10px; /* Stripes effect width */
+}
+
+/* --- BOTTOM BUTTONS (Website, Forum, Support) --- */
+QPushButton#btnWebsite, QPushButton#btnForum, QPushButton#btnSupport {
+    background-color: #555555; /* Dark Grey */
+    color: white;
+    border-radius: 15px; /* Pill shape */
+    padding: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid #777;
+}
+
+QPushButton:hover {
+    background-color: #777777; /* Lighter on hover */
+}
+
+/* --- PATCH NOTES BOX (Right side) --- */
+QTextBrowser#patchNotes {
+    background-color: transparent; /* Or white */
+    border: 1px solid #ddd;
+    border-left: 4px solid #cc0000; /* That red line on the left */
+    padding: 10px;
+    font-family: &quot;Arial&quot;;
+    font-size: 13px;
+}
+
+/* --- SCROLL BAR (To look like the image) --- */
+QScrollBar:vertical {
+    border: none;
+    background: #f0f0f0;
+    width: 10px;
+}
+QScrollBar::handle:vertical {
+    background: #cccccc;
+    min-height: 20px;
+    border-radius: 5px;
+}
+
+/* --- CLOSE BUTTON STYLING --- */
+
+/* Default State */
+QPushButton#btnClose{
+    /* Make the background see-through */
+    background-color: transparent;
+
+    /* Define the circle border */
+    border: 2px solid #888888; /* Neutral gray border */
+    
+    /* Style the &quot;X&quot; text */
+    color: #888888; /* Match the border color */
+    font-weight: bold;
+    font-size: 14px;
+
+    /* IMPORTANT: To make it a circle, border-radius must be exactly 
+       half of the button's width/height. 
+       Assuming a 30x30px button here: */
+    border-radius: 15px; 
+    
+    /* Ensure the X is perfectly centered */
+    padding: 0px;
+    margin: 0px;
+
+}
+
+/* --- CLOSE BUTTON STYLING --- */
+
+/* Default State */
+QPushButton#actionButton{
+    /* Make the background see-through */
+    background-color: transparent;
+
+    /* Define the circle border */
+    border: 2px solid #888888; /* Neutral gray border */
+    
+    /* Style the &quot;X&quot; text */
+    color: #888888; /* Match the border color */
+    font-weight: bold;
+    font-size: 14px;
+
+    /* IMPORTANT: To make it a circle, border-radius must be exactly 
+       half of the button's width/height. 
+       Assuming a 30x30px button here: */
+    border-radius: 15px; 
+    
+    /* Ensure the X is perfectly centered */
+    padding: 5px;
+    margin: 0px;
+
+}
+
+/* Hover State (When mouse moves over it) */
+QPushButton#actionButton:hover {
+    /* Change border and text to a &quot;Success&quot; green color */
+    border-color: #28a745; 
+    color: #28a745;
+    
+    /* Add a very faint green tint to the background */
+    background-color: rgba(40, 167, 69, 0.1);
+}
+
+/* Pressed State (When clicking) */
+QPushButton#actionButton:pressed {
+    background-color: rgba(83, 217, 79, 0.3); /* Darker tint when held */
+}
+
+/* Hover State (When mouse moves over it) */
+QPushButton#btnClose:hover {
+    /* Change border and text to a &quot;danger&quot; red color */
+    border-color: #d9534f; 
+    color: #d9534f;
+    
+    /* Optional: Add a very faint red tint to the background */
+    background-color: rgba(217, 83, 79, 0.1);
+}
+
+/* Pressed State (When clicking) */
+QPushButton#btnClose:pressed {
+    background-color: rgba(217, 83, 79, 0.3); /* Darker tint when held */
+}</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QWidget" name="gridLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>10</y>
+      <width>581</width>
+      <height>451</height>
+     </rect>
+    </property>
+    <layout class="QGridLayout" name="gridLayout">
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <property name="horizontalSpacing">
+      <number>6</number>
+     </property>
+     <property name="verticalSpacing">
+      <number>50</number>
+     </property>
+     <item row="10" column="1">
+      <widget class="QPushButton" name="actionButton">
+       <property name="text">
+        <string>Update</string>
+       </property>
+      </widget>
+     </item>
+     <item row="10" column="0">
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QProgressBar" name="progressBar">
+         <property name="value">
+          <number>0</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="statusLabel">
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="1" column="0">
+      <widget class="QScrollArea" name="scrollArea">
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>508</width>
+          <height>269</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="btnClose">
+       <property name="minimumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="layoutDirection">
+        <enum>Qt::LayoutDirection::RightToLeft</enum>
+       </property>
+       <property name="text">
+        <string>X</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
